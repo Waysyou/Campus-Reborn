@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "language": "zh-CN",
+  "start_here": "AI_START.md",
+  "python_entrypoint": "campus.py",
+  "blender_entrypoint": "open_in_blender.py",
+  "post_entrypoint": "post.py",
+  "working_directory": "work/",
+  "examples": [
+    {"project": "examples/courtyard.json", "fps": 30, "frames": 360, "seconds": 12, "map": "media/courtyard.svg", "video": "media/courtyard.mp4"},
+    {"project": "examples/long-flight.json", "fps": 30, "frames": 3600, "seconds": 120, "map": "media/long-flight.svg"}
+  ],
+  "routes": {
+    "try_demo": ["environment", "sample"],
+    "new_campus": ["intake", "layout", "design", "route", "render", "edit", "review"],
+    "own_blend": ["environment", "route", "render", "edit", "review"],
+    "own_movie": ["environment", "edit", "review"],
+    "chat_only": ["intake", "layout", "handoff"]
+  },
+  "stages": {
+    "environment": {"read": ["README.md"], "outputs": ["可读素材清单", "工具版本与缺口"], "check": "实际执行 doctor 或如实标注无法运行"},
+    "sample": {"read": ["examples/courtyard.json"], "outputs": ["work/demo-v1/film.mp4"], "check": "解码 360 帧、30 fps、12 秒、音轨存在，检查过门和拉升"},
+    "intake": {"read": ["examples/BRIEF.md", "examples/evidence.csv"], "outputs": ["项目卡", "证据表"], "check": "区分观察、用户补充和推测，列明不可见区域"},
+    "layout": {"read": ["docs/PROJECT.md"], "outputs": ["project.json", "layout.svg", "三张白模对照图"], "check": "左右前后、道路、楼栋数目和遮挡，让用户看过再精修"},
+    "design": {"read": ["docs/CASE.md", "docs/PROMPTS.md"], "outputs": ["新版本工程", "地标和光照对照图"], "check": "同拍摄方向比较轮廓、树影和门窗比例"},
+    "route": {"read": ["docs/PROJECT.md", "docs/ACCEPTANCE.md"], "outputs": ["航线表或已有相机", "测试帧与小样"], "check": "逐帧检查加人工回放，不用 PLAN_OK 代替看图"},
+    "render": {"read": ["docs/PROJECT.md"], "outputs": ["编号 PNG", "母片", "渲染记录"], "check": "先确认长渲染符合用户预算，续渲使用相同目录和配置"},
+    "edit": {"read": ["docs/POST.md"], "outputs": ["横版或竖版成片", "剪辑时间表"], "check": "按用户选择插帧和变速，检查接缝、校名、树枝、音轨和结尾"},
+    "review": {"read": ["docs/ACCEPTANCE.md"], "outputs": ["质量检查记录", "可编辑工程", "成片路径"], "check": "实际全片解码并记录范围，仅交付用户同意的文件"},
+    "handoff": {"read": ["examples/HANDOFF.md"], "outputs": ["HANDOFF.md"], "check": "保留输入、进度、错误和可复用命令，无法执行时注明未运行"}
+  },
+  "every_stage": "更新 HANDOFF.md。用户要求停在哪里就停在哪里。未授权时保持本地，不上传素材、不发布、不购买算力。"
+}
