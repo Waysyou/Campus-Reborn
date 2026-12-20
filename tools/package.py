@@ -1,4 +1,4 @@
-"""Build the review ZIP from an explicit allowlist. No git history or user projects."""
+"""Build the release ZIP from an explicit allowlist. No git history or user projects."""
 import argparse
 import hashlib
 import json
@@ -15,8 +15,8 @@ from tools.standalone import make
 
 BASE = "Campus-Reborn-"+VERSION
 GROUPS = {
-    "": ".gitattributes .gitignore AGENTS.md README.md AI_START.md WORKFLOW.json campus.py open_in_blender.py post.py",
-    "docs": "ACCEPTANCE.md CASE.md POST.md PROJECT.md PROMPTS.md",
+    "": ".gitattributes .gitignore AGENTS.md README.md AI_START.md WORKFLOW.json campus.py open_in_blender.py post.py LICENSE",
+    "docs": "ACCEPTANCE.md CASE.md POST.md PROJECT.md PROMPTS.md LICENSE-CC-BY-4.0.txt",
     "engine": "__init__.py architecture.py blender_task.py cut.py daylight.py garden.py geometry.py interpolate.py layout.py media.py plan.py scene.py score.py speed_map.py storage.py",
     "examples": "BRIEF.md HANDOFF.md evidence.csv courtyard.json long-flight.json teaser.json single_file.py timeline.csv courtyard.blend",
     "media": "contact.jpg courtyard.mp4 portrait.mp4 courtyard.svg long-flight.svg",

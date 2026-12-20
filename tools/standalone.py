@@ -12,6 +12,9 @@ def make():
 在下方 PROJECT 中编辑 JSON。+Y 朝校内，+X 向右，+Z 向上。
 场景只会新增，不会自动保存或渲染。切到相机视角，在第 1、147、214、360 帧按 F12。
 此文件由 tools/standalone.py 生成，主项目内请优先维护 engine 目录下的模块。
+来源 https://github.com/Waysyou/Campus-Reborn
+Waysyou 的示例 PROJECT 数据按 CC BY 4.0 共享（https://creativecommons.org/licenses/by/4.0/）。
+代码采用 MIT 许可，完整声明在文件末尾。
 """
 import json
 
@@ -30,6 +33,8 @@ import json
         output.append("# --- "+name+" ---\n"+code.strip())
     output.append('if __name__ == "__main__":\n    validate(PROJECT)\n    school = build(PROJECT)\n'
                   '    print("CAMPUS_OK", school.name, len(school.objects), school.frame_end)\n')
+    license_text = (ROOT/"LICENSE").read_text(encoding="utf8").strip()
+    output.append("\n".join(("# "+line).rstrip() for line in license_text.splitlines())+"\n")
     result = "\n\n\n".join(output)
     compile(result,str(TARGET),"exec")
     return result

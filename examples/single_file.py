@@ -3,6 +3,9 @@
 在下方 PROJECT 中编辑 JSON。+Y 朝校内，+X 向右，+Z 向上。
 场景只会新增，不会自动保存或渲染。切到相机视角，在第 1、147、214、360 帧按 F12。
 此文件由 tools/standalone.py 生成，主项目内请优先维护 engine 目录下的模块。
+来源 https://github.com/Waysyou/Campus-Reborn
+Waysyou 的示例 PROJECT 数据按 CC BY 4.0 共享（https://creativecommons.org/licenses/by/4.0/）。
+代码采用 MIT 许可，完整声明在文件末尾。
 """
 import json
 
@@ -868,3 +871,27 @@ if __name__ == "__main__":
     validate(PROJECT)
     school = build(PROJECT)
     print("CAMPUS_OK", school.name, len(school.objects), school.frame_end)
+
+
+
+# MIT License
+#
+# Copyright (c) 2026 Waysyou
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
